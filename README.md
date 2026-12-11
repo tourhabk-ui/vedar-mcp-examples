@@ -19,7 +19,7 @@ Manifest: [/.well-known/mcp.json](https://vedarai.ru/.well-known/mcp.json) · Do
 
 Generic JSON config: see [`mcp.json`](mcp.json).
 
-## Tools (live `tools/list`, 25 tools)
+## Tools (live `tools/list`, 26 tools)
 
 | Tool | Kind | What it does |
 |---|---|---|
@@ -29,6 +29,7 @@ Generic JSON config: see [`mcp.json`](mcp.json).
 | `get_place_info` | read | Kamchatka place facts only: what it is, type, coordinates |
 | `get_weather` | read | Daily weather forecast (Open-Meteo) for a Kamchatka place by name, or for any point by latitude/longitude |
 | `get_volcano_status` | read | Use when the user asks about Kamchatka volcano activity: KVERT aviation code and KB GS RAS seismicity |
+| `get_flight_board` | read | Use when the user asks whether a flight at Yelizovo airport (Petropavlovsk-Kamchatsky, PKC, Kamchatka) is delayed or cancelled: a snapshot of the airport board from pkc.aero; no flight number: only delayed and cancelled flights (scope "all": also current departures and arrivals) |
 | `search_accommodations` | read | Use when the user asks about hotels or accommodation in Kamchatka, Russia: stays from platform partners |
 | `search_transfers` | read | Use when the user asks about Kamchatka transfers: whole-vehicle charters (vakhtovka, minibus, jeep), price per vehicle b |
 | `search_car_rental` | read | Use when the user wants to rent a car, SUV, 4x4 or minibus in Kamchatka (car rental, car hire): self-drive, price per da |
@@ -41,7 +42,7 @@ Generic JSON config: see [`mcp.json`](mcp.json).
 | `search` | read | Keyword search across Vedar Kamchatka: operator tours, places, stays, routes; returns up to 10 results with id for fetch |
 | `fetch` | read | Full text of one Vedar Kamchatka record by id from search (tour, place, stay, route): description, price, program, safet |
 | `get_request_status` | read | Kamchatka request status by key from create_lead, create_booking_request, create_stay_request, request_charter, create_car_rental_request, create_trip_request; no client name or phone |
-| `change_request` | cancels or moves a request | Cancel a Kamchatka tour request or move it to another date by its status key, only when the person asks: done at once before the operator answers, sent to the operator as a request after |
+| `change_request` | returns a confirm link (human-confirmed) | Cancel or move a Kamchatka tour request by its status key when the person asks; the call changes nothing and returns a Vedar link, and only the person's click on the Vedar page changes the request |
 | `create_lead` | write (human-confirmed) | Tour-selection request for Kamchatka when no tour or date is chosen yet; human-confirmed by a manager, no payment |
 | `create_booking_request` | write (human-confirmed) | Use when the user wants to book a Kamchatka tour on a date: live availability checked first, human-confirmed by the oper |
 | `create_stay_request` | write (human-confirmed) | Kamchatka stay request: dates and guests go to the owner, human-confirmed by the owner, no payment |
