@@ -19,7 +19,7 @@ Manifest: [/.well-known/mcp.json](https://vedarai.ru/.well-known/mcp.json) · Do
 
 Generic JSON config: see [`mcp.json`](mcp.json).
 
-## Tools (live `tools/list`, 26 tools)
+## Tools (live `tools/list`, 27 tools)
 
 | Tool | Kind | What it does |
 |---|---|---|
@@ -30,6 +30,7 @@ Generic JSON config: see [`mcp.json`](mcp.json).
 | `get_weather` | read | Daily weather forecast (Open-Meteo) for a Kamchatka place by name, or for any point by latitude/longitude |
 | `get_volcano_status` | read | Use when the user asks about Kamchatka volcano activity: KVERT aviation code and KB GS RAS seismicity |
 | `get_flight_board` | read | Use when the user asks whether a flight at Yelizovo airport (Petropavlovsk-Kamchatsky, PKC, Kamchatka) is delayed or cancelled: a snapshot of the airport board from pkc.aero; no flight number: only delayed and cancelled flights (scope "all": also current departures and arrivals) |
+| `get_events` | read | Use when the user asks what is on or what to do in town on given days in Kamchatka: sports events by day (competitions, public skating, skiing, sports venue tours) from the open data of sport41.ru. Time (UTC+12), venue, free or paid, source link. Sports only: no concerts or exhibitions |
 | `search_accommodations` | read | Use when the user asks about hotels or accommodation in Kamchatka, Russia: stays from platform partners |
 | `search_transfers` | read | Use when the user asks about Kamchatka transfers: whole-vehicle charters (vakhtovka, minibus, jeep), price per vehicle b |
 | `search_car_rental` | read | Use when the user wants to rent a car, SUV, 4x4 or minibus in Kamchatka (car rental, car hire): self-drive, price per da |
